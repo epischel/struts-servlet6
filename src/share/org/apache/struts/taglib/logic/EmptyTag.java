@@ -24,7 +24,7 @@ import java.util.Collection;
 import java.util.Map;
 import java.lang.reflect.Array;
 
-import javax.servlet.jsp.JspException;
+import jakarta.servlet.jsp.JspException;
 
 import org.apache.struts.taglib.TagUtils;
 

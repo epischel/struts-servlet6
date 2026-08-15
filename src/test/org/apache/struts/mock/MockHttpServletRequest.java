@@ -23,17 +23,28 @@ package org.apache.struts.mock;
 
 
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.security.Principal;
 import java.util.Enumeration;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
-import javax.servlet.RequestDispatcher;
-import javax.servlet.ServletInputStream;
-import javax.servlet.http.Cookie;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.RequestDispatcher;
+import jakarta.servlet.DispatcherType;
+import jakarta.servlet.AsyncContext;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.ServletResponse;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.ServletInputStream;
+import jakarta.servlet.ServletConnection;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpUpgradeHandler;
+import jakarta.servlet.http.Part;
 
 
 
@@ -55,6 +66,96 @@ import javax.servlet.http.HttpSession;
  */
 
 public class MockHttpServletRequest implements HttpServletRequest {
+
+    public <T extends HttpUpgradeHandler> T upgrade(Class<T> handlerClass)
+            throws IOException, jakarta.servlet.ServletException {
+        throw new UnsupportedOperationException();
+    }
+
+    public Part getPart(String name) throws IOException, jakarta.servlet.ServletException {
+        throw new UnsupportedOperationException();
+    }
+
+    public Collection getParts() throws IOException, jakarta.servlet.ServletException {
+        return Collections.EMPTY_LIST;
+    }
+
+    public boolean authenticate(jakarta.servlet.http.HttpServletResponse response)
+            throws IOException, jakarta.servlet.ServletException {
+        throw new UnsupportedOperationException();
+    }
+
+    public void login(String username, String password) throws jakarta.servlet.ServletException {
+        throw new UnsupportedOperationException();
+    }
+
+    public void logout() throws jakarta.servlet.ServletException {
+        throw new UnsupportedOperationException();
+    }
+
+    public String changeSessionId() {
+        throw new UnsupportedOperationException();
+    }
+
+    public ServletConnection getServletConnection() {
+        return null;
+    }
+
+    public String getRequestId() {
+        return null;
+    }
+
+    public String getProtocolRequestId() {
+        return null;
+    }
+
+    public DispatcherType getDispatcherType() {
+        return DispatcherType.REQUEST;
+    }
+
+    public AsyncContext getAsyncContext() {
+        return null;
+    }
+
+    public AsyncContext startAsync() {
+        throw new UnsupportedOperationException();
+    }
+
+    public AsyncContext startAsync(ServletRequest request, ServletResponse response) {
+        throw new UnsupportedOperationException();
+    }
+
+    public boolean isAsyncStarted() {
+        return false;
+    }
+
+    public boolean isAsyncSupported() {
+        return false;
+    }
+
+    public ServletContext getServletContext() {
+        return null;
+    }
+
+    public int getLocalPort() {
+        return 0;
+    }
+
+    public String getLocalName() {
+        return null;
+    }
+
+    public String getLocalAddr() {
+        return null;
+    }
+
+    public int getRemotePort() {
+        return 0;
+    }
+
+    public long getContentLengthLong() {
+        return getContentLength();
+    }
 
 
 

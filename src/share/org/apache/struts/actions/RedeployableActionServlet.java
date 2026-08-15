@@ -1,6 +1,6 @@
 package org.apache.struts.actions;
 
-import javax.servlet.ServletException;
+import jakarta.servlet.ServletException;
 
 import org.apache.struts.Globals;
 import org.apache.struts.action.ActionServlet;

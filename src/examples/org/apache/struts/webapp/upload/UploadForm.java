@@ -20,7 +20,7 @@
 
 package org.apache.struts.webapp.upload;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 import org.apache.struts.action.*;
 import org.apache.struts.upload.FormFile;

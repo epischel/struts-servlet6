@@ -27,7 +27,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 /**
  * The MultipartIterator class is responsible for reading the
@@ -317,7 +317,7 @@ public class MultipartIterator
     /**
      * Set the maximum amount of bytes read from a line at one time
      *
-     * @see javax.servlet.ServletInputStream#readLine(byte[], int, int)
+     * @see jakarta.servlet.ServletInputStream#readLine(byte[], int, int)
      */
     public void setBufferSize(int bufferSize) {
         this.bufferSize = bufferSize;
@@ -326,7 +326,7 @@ public class MultipartIterator
     /**
      * Get the maximum amount of bytes read from a line at one time
      *
-     * @see javax.servlet.ServletInputStream#readLine(byte[], int, int)
+     * @see jakarta.servlet.ServletInputStream#readLine(byte[], int, int)
      */
     public int getBufferSize() {
         return bufferSize;

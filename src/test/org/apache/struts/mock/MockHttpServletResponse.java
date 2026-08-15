@@ -25,9 +25,11 @@ package org.apache.struts.mock;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.Locale;
-import javax.servlet.ServletOutputStream;
-import javax.servlet.http.Cookie;
-import javax.servlet.http.HttpServletResponse;
+import java.util.Collection;
+import java.util.Collections;
+import jakarta.servlet.ServletOutputStream;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletResponse;
 
 
 
@@ -49,6 +51,34 @@ import javax.servlet.http.HttpServletResponse;
  */
 
 public class MockHttpServletResponse implements HttpServletResponse {
+
+    public Collection getHeaderNames() {
+        return Collections.EMPTY_LIST;
+    }
+
+    public String getHeader(String name) {
+        return null;
+    }
+
+    public Collection getHeaders(String name) {
+        return Collections.EMPTY_LIST;
+    }
+
+    public int getStatus() {
+        return 200;
+    }
+
+    public void setContentLengthLong(long length) {
+        throw new UnsupportedOperationException();
+    }
+
+    public void setCharacterEncoding(String encoding) {
+        throw new UnsupportedOperationException();
+    }
+
+    public String getContentType() {
+        return null;
+    }
 
 
 

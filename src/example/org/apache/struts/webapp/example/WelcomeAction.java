@@ -20,8 +20,8 @@
 package org.apache.struts.webapp.example;
 
 import java.util.ArrayList;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.apache.struts.webapp.example.UserDatabase;
 import org.apache.struts.util.MessageResources;
 import org.apache.struts.action.ActionForm;

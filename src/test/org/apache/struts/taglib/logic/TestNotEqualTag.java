@@ -19,8 +19,8 @@
  */
 package org.apache.struts.taglib.logic;
 
-import javax.servlet.ServletException;
-import javax.servlet.jsp.PageContext;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.jsp.PageContext;
 import junit.framework.Test;
 import junit.framework.TestSuite;
 
@@ -96,7 +96,7 @@ public class TestNotEqualTag extends JspTestCase {
        testRequest.addCookie(COOKIE_KEY, "abc");
     }
 
-    public void testCookieStringEquals() throws ServletException,  javax.servlet.jsp.JspException {
+    public void testCookieStringEquals() throws ServletException,  jakarta.servlet.jsp.JspException {
         net.setCookie(COOKIE_KEY);
         net.setValue(testStringValue);
 
@@ -111,7 +111,7 @@ public class TestNotEqualTag extends JspTestCase {
        testRequest.addCookie(COOKIE_KEY, "abc");
     }
 
-    public void testCookieStringNotEquals() throws ServletException,  javax.servlet.jsp.JspException {
+    public void testCookieStringNotEquals() throws ServletException,  jakarta.servlet.jsp.JspException {
         net.setCookie(COOKIE_KEY);
         net.setValue(testStringValue1);
 
@@ -125,7 +125,7 @@ public class TestNotEqualTag extends JspTestCase {
        testRequest.addHeader(COOKIE_KEY, "abc");
     }
 
-    public void testHeaderStringEquals() throws ServletException,  javax.servlet.jsp.JspException {
+    public void testHeaderStringEquals() throws ServletException,  jakarta.servlet.jsp.JspException {
         net.setHeader(COOKIE_KEY);
         net.setValue(testStringValue);
 
@@ -139,7 +139,7 @@ public class TestNotEqualTag extends JspTestCase {
        testRequest.addHeader(COOKIE_KEY, "abc");
     }
 
-    public void testHeaderStringNotEquals() throws ServletException,  javax.servlet.jsp.JspException {
+    public void testHeaderStringNotEquals() throws ServletException,  jakarta.servlet.jsp.JspException {
         net.setHeader(COOKIE_KEY);
         net.setValue(testStringValue1);
 
@@ -153,7 +153,7 @@ public class TestNotEqualTag extends JspTestCase {
        testRequest.addParameter(PARAMETER_KEY, "abc");
     }
 
-    public void testParameterStringEquals() throws ServletException,  javax.servlet.jsp.JspException {
+    public void testParameterStringEquals() throws ServletException,  jakarta.servlet.jsp.JspException {
         net.setParameter(PARAMETER_KEY);
         net.setValue(testStringValue);
 
@@ -167,7 +167,7 @@ public class TestNotEqualTag extends JspTestCase {
        testRequest.addParameter(PARAMETER_KEY, "abc");
     }
 
-    public void testParameterStringNotEquals() throws ServletException,  javax.servlet.jsp.JspException {
+    public void testParameterStringNotEquals() throws ServletException,  jakarta.servlet.jsp.JspException {
         net.setParameter(PARAMETER_KEY);
         net.setValue(testStringValue1);
 
@@ -177,7 +177,7 @@ public class TestNotEqualTag extends JspTestCase {
     /**
      * Verify that two <code>String</code>s match using the <code>NotEqualTag</code>.
      */
-    public void testStringEquals() throws ServletException,  javax.servlet.jsp.JspException {
+    public void testStringEquals() throws ServletException,  jakarta.servlet.jsp.JspException {
         request.setAttribute(testStringKey, testStringValue);
         net.setName(testStringKey);
         net.setValue(testStringValue);
@@ -188,7 +188,7 @@ public class TestNotEqualTag extends JspTestCase {
     /**
      * Verify that two <code>String</code>s do not match using the <code>NotEqualTag</code>.
      */
-    public void testStringNotEquals() throws ServletException,  javax.servlet.jsp.JspException {
+    public void testStringNotEquals() throws ServletException,  jakarta.servlet.jsp.JspException {
         request.setAttribute(testStringKey, testStringValue);
         net.setName(testStringKey);
         net.setValue(testStringValue1);
@@ -200,7 +200,7 @@ public class TestNotEqualTag extends JspTestCase {
      * Verify that an <code>Integer</code> and a <code>String</code>
      * match using the <code>NotEqualTag</code>.
      */
-    public void testIntegerEquals() throws ServletException,  javax.servlet.jsp.JspException {
+    public void testIntegerEquals() throws ServletException,  jakarta.servlet.jsp.JspException {
         request.setAttribute(testIntegerKey, testIntegerValue);
         net.setName(testIntegerKey);
         net.setValue(testIntegerValue.toString());
@@ -211,7 +211,7 @@ public class TestNotEqualTag extends JspTestCase {
     /**
      * Verify that two <code>String</code>s do not match using the <code>NotEqualTag</code>.
      */
-    public void testIntegerNotEquals() throws ServletException,  javax.servlet.jsp.JspException {
+    public void testIntegerNotEquals() throws ServletException,  jakarta.servlet.jsp.JspException {
         request.setAttribute(testIntegerKey, testIntegerValue);
         net.setName(testIntegerKey);
         net.setValue(testIntegerValue1.toString());
@@ -222,7 +222,7 @@ public class TestNotEqualTag extends JspTestCase {
     /**
      * Verify that there is an application scope String in scope using the <code>EqualTag</code>.
     */
-    public void testApplicationScopeStringEquals() throws ServletException,  javax.servlet.jsp.JspException {
+    public void testApplicationScopeStringEquals() throws ServletException,  jakarta.servlet.jsp.JspException {
         String testKey = "testApplicationScopeStringEquals";
 
         pageContext.setAttribute(testKey, testStringValue, PageContext.APPLICATION_SCOPE);
@@ -237,7 +237,7 @@ public class TestNotEqualTag extends JspTestCase {
     /**
      * Verify that there is an application scope String that is not equal using the <code>EqualTag</code>.
     */
-    public void testApplicationScopeStringNotEquals() throws ServletException,  javax.servlet.jsp.JspException {
+    public void testApplicationScopeStringNotEquals() throws ServletException,  jakarta.servlet.jsp.JspException {
         String testKey = "testApplicationScopeStringNotEquals";
 
         pageContext.setAttribute(testKey, testStringValue, PageContext.APPLICATION_SCOPE);

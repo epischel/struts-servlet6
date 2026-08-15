@@ -27,15 +27,19 @@ import java.io.FileNotFoundException;
 import java.io.InputStream;
 import java.io.IOException;
 import java.io.Serializable;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.util.Hashtable;
 import java.util.Iterator;
 import java.util.List;
-import javax.servlet.ServletContext;
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
-import org.apache.commons.fileupload.FileItem;
-import org.apache.commons.fileupload.DiskFileUpload;
-import org.apache.commons.fileupload.FileUploadException;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import org.apache.commons.fileupload2.core.DiskFileItem;
+import org.apache.commons.fileupload2.core.DiskFileItemFactory;
+import org.apache.commons.fileupload2.core.FileUploadException;
+import org.apache.commons.fileupload2.core.FileUploadSizeException;
+import org.apache.commons.fileupload2.jakarta.servlet6.JakartaServletFileUpload;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.struts.action.ActionServlet;
@@ -172,17 +176,21 @@ public class CommonsMultipartRequestHandler implements MultipartRequestHandler {
         ModuleConfig ac = (ModuleConfig) request.getAttribute(
                 Globals.MODULE_KEY);
 
-        // Create and configure a DIskFileUpload instance.
-        DiskFileUpload upload = new DiskFileUpload();
+        // Create and configure a Jakarta Servlet 6 file upload instance.
+        DiskFileItemFactory factory = DiskFileItemFactory.builder()
+                .setBufferSize((int) getSizeThreshold(ac))
+                .setPath(new File(getRepositoryPath(ac)).toPath())
+                .get();
+        JakartaServletFileUpload<DiskFileItem, DiskFileItemFactory> upload =
+                new JakartaServletFileUpload<DiskFileItem, DiskFileItemFactory>(factory);
         // The following line is to support an "EncodingFilter"
         // see http://nagoya.apache.org/bugzilla/show_bug.cgi?id=23255
-        upload.setHeaderEncoding(request.getCharacterEncoding());
+        if (request.getCharacterEncoding() != null) {
+            upload.setHeaderCharset(Charset.forName(request.getCharacterEncoding()));
+        }
         // Set the maximum size before a FileUploadException will be thrown.
         upload.setSizeMax(getSizeMax(ac));
         // Set the maximum size that will be stored in memory.
-        upload.setSizeThreshold((int) getSizeThreshold(ac));
-        // Set the the location for saving data on disk.
-        upload.setRepositoryPath(getRepositoryPath(ac));
 
         // Create the hash tables to be populated.
         elementsText = new Hashtable();
@@ -193,7 +201,7 @@ public class CommonsMultipartRequestHandler implements MultipartRequestHandler {
         List items = null;
         try {
             items = upload.parseRequest(request);
-        } catch (DiskFileUpload.SizeLimitExceededException e) {
+        } catch (FileUploadSizeException e) {
             // Special handling for uploads that are too big.
             request.setAttribute(
                     MultipartRequestHandler.ATTRIBUTE_MAX_LENGTH_EXCEEDED,
@@ -207,7 +215,7 @@ public class CommonsMultipartRequestHandler implements MultipartRequestHandler {
         // Partition the items into form fields and files.
         Iterator iter = items.iterator();
         while (iter.hasNext()) {
-            FileItem item = (FileItem) iter.next();
+            DiskFileItem item = (DiskFileItem) iter.next();
 
             if (item.isFormField()) {
                 addTextParameter(request, item);
@@ -355,7 +363,7 @@ public class CommonsMultipartRequestHandler implements MultipartRequestHandler {
      *     servlet init param, or the <code>tempDir</code> attribute of the
      *     &lt;controller&gt; element in the Struts config file.</li>
      * <li>The container-specified temp dir, obtained from the
-     *     <code>javax.servlet.context.tempdir</code> servlet context
+     *     <code>jakarta.servlet.context.tempdir</code> servlet context
      *     attribute.</li>
      * <li>The temp dir specified by the <code>java.io.tmpdir</code> system
      *     property.</li>
@@ -376,7 +384,7 @@ public class CommonsMultipartRequestHandler implements MultipartRequestHandler {
             if (servlet != null) {
                 ServletContext context = servlet.getServletContext();
                 File tempDirFile = (File) context.getAttribute(
-                        "javax.servlet.context.tempdir");
+                        "jakarta.servlet.context.tempdir");
                 tempDir = tempDirFile.getAbsolutePath();
             }
 
@@ -403,7 +411,7 @@ public class CommonsMultipartRequestHandler implements MultipartRequestHandler {
      * @param request The request in which the parameter was specified.
      * @param item    The file item for the parameter to add.
      */
-    protected void addTextParameter(HttpServletRequest request, FileItem item) {
+    protected void addTextParameter(HttpServletRequest request, DiskFileItem item) {
         String name = item.getFieldName();
         String value = null;
         boolean haveValue = false;
@@ -411,17 +419,17 @@ public class CommonsMultipartRequestHandler implements MultipartRequestHandler {
 
         if (encoding != null) {
             try {
-                value = item.getString(encoding);
+                value = item.getString(Charset.forName(encoding));
                 haveValue = true;
-            } catch (Exception e) {
-                // Handled below, since haveValue is false.
+            } catch (IOException e) {
+                // Fall back to the historical ISO-8859-1 default below.
             }
         }
         if (!haveValue) {
             try {
-                 value = item.getString("ISO-8859-1");
-            } catch (java.io.UnsupportedEncodingException uee) {
-                 value = item.getString();
+                value = item.getString(StandardCharsets.ISO_8859_1);
+            } catch (IOException e) {
+                throw new IllegalStateException("Unable to read multipart form field", e);
             }
             haveValue = true;
         }
@@ -453,7 +461,7 @@ public class CommonsMultipartRequestHandler implements MultipartRequestHandler {
      *
      * @param item    The file item for the parameter to add.
      */
-    protected void addFileParameter(FileItem item) {
+    protected void addFileParameter(DiskFileItem item) {
         FormFile formFile = new CommonsFormFile(item);
 
         elementsFile.put(item.getFieldName(), formFile);
@@ -475,7 +483,7 @@ public class CommonsMultipartRequestHandler implements MultipartRequestHandler {
         /**
          * The <code>FileItem</code> instance wrapped by this object.
          */
-        FileItem fileItem;
+        DiskFileItem fileItem;
 
 
         /**
@@ -484,7 +492,7 @@ public class CommonsMultipartRequestHandler implements MultipartRequestHandler {
          *
          * @param fileItem The Commons file item to be wrapped.
          */
-        public CommonsFormFile(FileItem fileItem) {
+        public CommonsFormFile(DiskFileItem fileItem) {
             this.fileItem = fileItem;
         }
 
@@ -594,7 +602,11 @@ public class CommonsMultipartRequestHandler implements MultipartRequestHandler {
          * files or any temporary file data stored somewhere
          */
         public void destroy() {
-            fileItem.delete();
+            try {
+                fileItem.delete();
+            } catch (IOException e) {
+                throw new IllegalStateException("Unable to delete uploaded file", e);
+            }
         }
 
 

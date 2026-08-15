@@ -23,8 +23,8 @@ package org.apache.struts.action;
 
 
 import java.io.Serializable;
-import javax.servlet.ServletRequest;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 import org.apache.struts.upload.MultipartRequestHandler;
 

@@ -23,7 +23,7 @@ package org.apache.struts.upload;
 import java.io.IOException;
 import java.io.InputStream;
 
-import javax.servlet.ServletException;
+import jakarta.servlet.ServletException;
 
 /**
  * This class implements an inputStream that reads another stream until 

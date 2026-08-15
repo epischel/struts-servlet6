@@ -29,8 +29,8 @@ import java.util.Iterator;
 import java.io.BufferedInputStream;
 import java.io.InputStream;
 import java.io.IOException;
-import javax.servlet.ServletException;
-import javax.servlet.UnavailableException;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.UnavailableException;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;

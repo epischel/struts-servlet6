@@ -22,7 +22,7 @@ package org.apache.struts.taglib.html;
 import java.util.HashMap;
 import java.util.Locale;
 
-import javax.servlet.jsp.PageContext;
+import jakarta.servlet.jsp.PageContext;
 
 import junit.framework.Test;
 import junit.framework.TestSuite;

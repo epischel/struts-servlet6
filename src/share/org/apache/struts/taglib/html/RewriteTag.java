@@ -23,7 +23,7 @@ package org.apache.struts.taglib.html;
 import java.net.MalformedURLException;
 import java.util.Map;
 
-import javax.servlet.jsp.JspException;
+import jakarta.servlet.jsp.JspException;
 
 import org.apache.struts.taglib.TagUtils;
 

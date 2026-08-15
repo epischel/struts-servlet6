@@ -19,7 +19,7 @@
  */
 package org.apache.struts.taglib.bean;
 
-import javax.servlet.jsp.PageContext;
+import jakarta.servlet.jsp.PageContext;
 import junit.framework.Test;
 import junit.framework.TestSuite;
 

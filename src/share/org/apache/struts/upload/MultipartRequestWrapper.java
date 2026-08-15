@@ -31,17 +31,18 @@ import java.util.Enumeration;
 import java.io.IOException;
 import java.io.BufferedReader;
 import java.security.Principal;
-import javax.servlet.ServletInputStream;
-import javax.servlet.RequestDispatcher;
-import javax.servlet.http.Cookie;
-import javax.servlet.http.HttpSession;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.ServletInputStream;
+import jakarta.servlet.RequestDispatcher;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequestWrapper;
 
 /**
  * This class functions as a wrapper around HttpServletRequest to
  * provide working getParameter methods for multipart requests.  Once
  * Struts requires Servlet 2.3, this class will definately be changed to
- * extend javax.servlet.http.HttpServletRequestWrapper instead of
+ * extend jakarta.servlet.http.HttpServletRequestWrapper instead of
  * implementing HttpServletRequest.  Servlet 2.3 methods are implemented
  * to return <code>null</code> or do nothing if called on.  Use
  * {@link #getRequest() getRequest} to retrieve the underlying HttpServletRequest
@@ -51,7 +52,7 @@ import javax.servlet.http.HttpServletRequest;
  * and just after the Action is performed, the request is set back to the original
  * HttpServletRequest object.
  */
-public class MultipartRequestWrapper implements HttpServletRequest {
+public class MultipartRequestWrapper extends HttpServletRequestWrapper {
     
     /**
      * The parameters for this multipart request
@@ -64,6 +65,7 @@ public class MultipartRequestWrapper implements HttpServletRequest {
     protected HttpServletRequest request;
     
     public MultipartRequestWrapper(HttpServletRequest request) {
+        super(request);
         this.request = request;
         this.parameters = new HashMap();
     }
@@ -195,7 +197,7 @@ public class MultipartRequestWrapper implements HttpServletRequest {
         return request.getRequestDispatcher(path);
     }
     public String getRealPath(String path) {
-        return request.getRealPath(path);
+        return request.getServletContext().getRealPath(path);
     }
     
     //WRAPPER IMPLEMENTATIONS OF HTTPSERVLETREQUEST METHODS
@@ -266,7 +268,7 @@ public class MultipartRequestWrapper implements HttpServletRequest {
         return request.isRequestedSessionIdFromURL();
     }
     public boolean isRequestedSessionIdFromUrl() {
-        return request.isRequestedSessionIdFromUrl();
+        return request.isRequestedSessionIdFromURL();
     }
     
     //SERVLET 2.3 EMPTY METHODS

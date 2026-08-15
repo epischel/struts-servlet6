@@ -21,7 +21,7 @@ package org.apache.struts.taglib.bean;
 
 import java.io.IOException;
 
-import javax.servlet.ServletException;
+import jakarta.servlet.ServletException;
 import junit.framework.Test;
 import junit.framework.TestSuite;
 

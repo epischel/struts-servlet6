@@ -19,8 +19,8 @@
  */
 package org.apache.struts.taglib.nested.logic;
 
-import javax.servlet.jsp.tagext.TagData;
-import javax.servlet.jsp.tagext.VariableInfo;
+import jakarta.servlet.jsp.tagext.TagData;
+import jakarta.servlet.jsp.tagext.VariableInfo;
 
 import org.apache.struts.taglib.logic.IterateTei;
 

@@ -20,7 +20,7 @@
 
 package org.apache.struts.taglib.tiles;
 
-import javax.servlet.jsp.JspException;
+import jakarta.servlet.jsp.JspException;
 
 import org.apache.struts.taglib.tiles.util.TagUtils;
 import org.apache.struts.tiles.AttributeDefinition;

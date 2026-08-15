@@ -25,9 +25,9 @@ import java.io.IOException;
 import java.util.Enumeration;
 import java.util.Hashtable;
 
-import javax.servlet.ServletContext;
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -246,9 +246,9 @@ public class DiskMultipartRequestHandler implements MultipartRequestHandler {
 
             try {
                 tempDir =
-                        (String) context.getAttribute("javax.servlet.context.tempdir");
+                        (String) context.getAttribute("jakarta.servlet.context.tempdir");
             } catch(ClassCastException cce) {
-                tempDir = ((File) context.getAttribute("javax.servlet.context.tempdir")).getAbsolutePath();
+                tempDir = ((File) context.getAttribute("jakarta.servlet.context.tempdir")).getAbsolutePath();
             }
         }
 

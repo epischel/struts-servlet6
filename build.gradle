@@ -11,10 +11,9 @@ repositories {
 }
 
 java {
-    // The original build predates Java 5. Java 7 bytecode is the oldest target
-    // still accepted by the modern JDKs used to run Gradle.
-    sourceCompatibility = JavaVersion.VERSION_1_7
-    targetCompatibility = JavaVersion.VERSION_1_7
+    // Servlet 6 requires Java 11 or newer.
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
     withSourcesJar()
     withJavadocJar()
 }
@@ -53,19 +52,21 @@ dependencies {
     api 'commons-beanutils:commons-beanutils:1.6.1'
     api 'commons-collections:commons-collections:2.1'
     api 'commons-digester:commons-digester:1.5'
-    api 'commons-fileupload:commons-fileupload:1.0'
+    api 'org.apache.commons:commons-fileupload2-jakarta-servlet6:2.0.0-M4'
     api 'commons-logging:commons-logging:1.0.4'
     api 'commons-validator:commons-validator:1.1.3'
     api 'oro:oro:2.0.7'
     api 'antlr:antlr:2.7.2'
 
-    compileOnly 'javax.servlet:servlet-api:2.3'
-    compileOnly('javax.servlet:jsp-api:2.0') { transitive = false }
+    compileOnly 'jakarta.servlet:jakarta.servlet-api:6.0.0'
+    compileOnly 'jakarta.servlet.jsp:jakarta.servlet.jsp-api:3.1.1'
+    compileOnly 'jakarta.el:jakarta.el-api:5.0.1'
 
     testImplementation 'junit:junit:3.8.1'
     testImplementation 'commons-lang:commons-lang:2.0'
-    testImplementation 'javax.servlet:servlet-api:2.3'
-    testImplementation('javax.servlet:jsp-api:2.0') { transitive = false }
+    testImplementation 'jakarta.servlet:jakarta.servlet-api:6.0.0'
+    testImplementation 'jakarta.servlet.jsp:jakarta.servlet.jsp-api:3.1.1'
+    testImplementation 'jakarta.el:jakarta.el-api:5.0.1'
 
     // Xalan reproduces the Maven 1 TLD generation step.
     tldGenerator 'xalan:xalan:2.5.1'

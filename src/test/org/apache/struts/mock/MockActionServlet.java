@@ -22,8 +22,8 @@
 package org.apache.struts.mock;
 
 
-import javax.servlet.ServletContext;
-import javax.servlet.ServletConfig;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.ServletConfig;
 
 
 import org.apache.struts.action.ActionServlet;

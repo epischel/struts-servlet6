@@ -23,9 +23,9 @@ package org.apache.struts.taglib.logic;
 
 
 import java.lang.reflect.InvocationTargetException;
-import javax.servlet.http.Cookie;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.jsp.JspException;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.jsp.JspException;
 import org.apache.commons.beanutils.PropertyUtils;
 import org.apache.struts.util.MessageResources;
 import org.apache.struts.taglib.TagUtils;

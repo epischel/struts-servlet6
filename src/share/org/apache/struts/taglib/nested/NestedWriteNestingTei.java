@@ -19,7 +19,7 @@
  */
 package org.apache.struts.taglib.nested;
 
-import javax.servlet.jsp.tagext.*;
+import jakarta.servlet.jsp.tagext.*;
 
 /**
  * NestedWriteNestingTei

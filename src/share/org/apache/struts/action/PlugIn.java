@@ -22,7 +22,7 @@
 package org.apache.struts.action;
 
 
-import javax.servlet.ServletException;
+import jakarta.servlet.ServletException;
 import org.apache.struts.config.ModuleConfig;
 
 

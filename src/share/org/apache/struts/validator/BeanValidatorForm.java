@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.Map;
 import java.lang.reflect.Array;
 import java.io.Serializable;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import org.apache.struts.action.ActionMapping;
 import org.apache.commons.beanutils.DynaClass;
 import org.apache.commons.beanutils.DynaBean;

@@ -19,8 +19,8 @@
  */
 package org.apache.struts.taglib.logic;
 
-import javax.servlet.ServletException;
-import javax.servlet.jsp.PageContext;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.jsp.PageContext;
 import junit.framework.Test;
 import junit.framework.TestSuite;
 
@@ -69,7 +69,7 @@ public class TestNotPresentTag extends JspTestCase {
     /**
      * Verify that there is an application scope object in scope using the <code>NotPresentTag</code>.
     */
-    public void testApplicationScopeObjectPresent() throws ServletException,  javax.servlet.jsp.JspException {
+    public void testApplicationScopeObjectPresent() throws ServletException,  jakarta.servlet.jsp.JspException {
         NotPresentTag npt = new NotPresentTag();
         String testKey = "testApplicationScopePresent";
         String testStringValue = "abc";
@@ -85,7 +85,7 @@ public class TestNotPresentTag extends JspTestCase {
     /**
      * Verify that there is an application scope object is not in scope using the <code>NotPresentTag</code>.
     */
-    public void testApplicationScopeObjectNotPresent() throws ServletException,  javax.servlet.jsp.JspException {
+    public void testApplicationScopeObjectNotPresent() throws ServletException,  jakarta.servlet.jsp.JspException {
         NotPresentTag npt = new NotPresentTag();
         String testKey = "testApplicationScopeNotPresent";
 
@@ -100,7 +100,7 @@ public class TestNotPresentTag extends JspTestCase {
     /**
      * Verify that there is an session scope object in scope using the <code>NotPresentTag</code>.
     */
-    public void testSessionScopeObjectPresent() throws ServletException,  javax.servlet.jsp.JspException {
+    public void testSessionScopeObjectPresent() throws ServletException,  jakarta.servlet.jsp.JspException {
         NotPresentTag npt = new NotPresentTag();
         String testKey = "testSessionScopePresent";
         String testStringValue = "abc";
@@ -116,7 +116,7 @@ public class TestNotPresentTag extends JspTestCase {
     /**
      * Verify that there is an session scope object is not in scope using the <code>NotPresentTag</code>.
     */
-    public void testSessionScopeObjectNotPresent() throws ServletException,  javax.servlet.jsp.JspException {
+    public void testSessionScopeObjectNotPresent() throws ServletException,  jakarta.servlet.jsp.JspException {
         NotPresentTag npt = new NotPresentTag();
         String testKey = "testSessionScopeNotPresent";
 
@@ -130,7 +130,7 @@ public class TestNotPresentTag extends JspTestCase {
     /**
      * Verify that there is an request scope object in scope using the <code>NotPresentTag</code>.
     */
-    public void testRequestScopeObjectPresent() throws ServletException,  javax.servlet.jsp.JspException {
+    public void testRequestScopeObjectPresent() throws ServletException,  jakarta.servlet.jsp.JspException {
         NotPresentTag npt = new NotPresentTag();
         String testKey = "testRequestScopePresent";
         String testStringValue = "abc";
@@ -146,7 +146,7 @@ public class TestNotPresentTag extends JspTestCase {
     /**
      * Verify that there is an request scope object is not in scope using the <code>NotPresentTag</code>.
     */
-    public void testRequestScopeObjectNotPresent() throws ServletException,  javax.servlet.jsp.JspException {
+    public void testRequestScopeObjectNotPresent() throws ServletException,  jakarta.servlet.jsp.JspException {
         NotPresentTag npt = new NotPresentTag();
         String testKey = "testRequestScopeNotPresent";
 
@@ -160,7 +160,7 @@ public class TestNotPresentTag extends JspTestCase {
     /**
      * Verify that there is an page scope object in scope using the <code>NotPresentTag</code>.
     */
-    public void testPageScopeObjectPresent() throws ServletException,  javax.servlet.jsp.JspException {
+    public void testPageScopeObjectPresent() throws ServletException,  jakarta.servlet.jsp.JspException {
         NotPresentTag npt = new NotPresentTag();
         String testKey = "testPageScopePresent";
         String testStringValue = "abc";
@@ -176,7 +176,7 @@ public class TestNotPresentTag extends JspTestCase {
     /**
      * Verify that there is an page scope object is not in scope using the <code>NotPresentTag</code>.
     */
-    public void testPageScopeObjectNotPresent() throws ServletException,  javax.servlet.jsp.JspException {
+    public void testPageScopeObjectNotPresent() throws ServletException,  jakarta.servlet.jsp.JspException {
         NotPresentTag npt = new NotPresentTag();
         String testKey = "testPageScopeNotPresent";
 
@@ -200,7 +200,7 @@ public class TestNotPresentTag extends JspTestCase {
      * Verify that there is an cookie using the <code>PresentTag</code>.
     */
     /* FIXME: Cactus does not send cookies?
-    public void testCookiePresent() throws ServletException,  javax.servlet.jsp.JspException {
+    public void testCookiePresent() throws ServletException,  jakarta.servlet.jsp.JspException {
         NotPresentTag npt = new NotPresentTag();
 
         npt.setPageContext(pageContext);
@@ -213,7 +213,7 @@ public class TestNotPresentTag extends JspTestCase {
     /**
      * Verify that there isn't an cookie using the <code>PresentTag</code>.
     */
-    public void testCookieNotPresent() throws ServletException,  javax.servlet.jsp.JspException {
+    public void testCookieNotPresent() throws ServletException,  jakarta.servlet.jsp.JspException {
         NotPresentTag npt = new NotPresentTag();
 
         npt.setPageContext(pageContext);
@@ -232,7 +232,7 @@ public class TestNotPresentTag extends JspTestCase {
     /**
      * Verify that there is an header using the <code>PresentTag</code>.
     */
-    public void testHeaderPresent() throws ServletException,  javax.servlet.jsp.JspException {
+    public void testHeaderPresent() throws ServletException,  jakarta.servlet.jsp.JspException {
         NotPresentTag npt = new NotPresentTag();
 
         npt.setPageContext(pageContext);
@@ -244,7 +244,7 @@ public class TestNotPresentTag extends JspTestCase {
     /**
      * Verify that there isn't an header using the <code>PresentTag</code>.
     */
-    public void testHeaderNotPresent() throws ServletException,  javax.servlet.jsp.JspException {
+    public void testHeaderNotPresent() throws ServletException,  jakarta.servlet.jsp.JspException {
         NotPresentTag npt = new NotPresentTag();
 
         npt.setPageContext(pageContext);
@@ -263,7 +263,7 @@ public class TestNotPresentTag extends JspTestCase {
     /**
      * Verify that there is an parameter using the <code>PresentTag</code>.
     */
-    public void testParameterPresent() throws ServletException,  javax.servlet.jsp.JspException {
+    public void testParameterPresent() throws ServletException,  jakarta.servlet.jsp.JspException {
         NotPresentTag npt = new NotPresentTag();
 
         npt.setPageContext(pageContext);
@@ -275,7 +275,7 @@ public class TestNotPresentTag extends JspTestCase {
     /**
      * Verify that there isn't an parameter using the <code>PresentTag</code>.
     */
-    public void testParameterNotPresent() throws ServletException,  javax.servlet.jsp.JspException {
+    public void testParameterNotPresent() throws ServletException,  jakarta.servlet.jsp.JspException {
         NotPresentTag npt = new NotPresentTag();
 
         npt.setPageContext(pageContext);

@@ -23,9 +23,9 @@ package org.apache.struts.taglib.tiles;
 
 import java.util.Iterator;
 
-import javax.servlet.jsp.JspException;
-import javax.servlet.jsp.PageContext;
-import javax.servlet.jsp.tagext.TagSupport;
+import jakarta.servlet.jsp.JspException;
+import jakarta.servlet.jsp.PageContext;
+import jakarta.servlet.jsp.tagext.TagSupport;
 
 import org.apache.struts.taglib.tiles.util.TagUtils;
 import org.apache.struts.tiles.ComponentContext;

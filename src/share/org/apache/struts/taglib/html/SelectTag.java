@@ -22,7 +22,7 @@ package org.apache.struts.taglib.html;
 
 import java.lang.reflect.InvocationTargetException;
 
-import javax.servlet.jsp.JspException;
+import jakarta.servlet.jsp.JspException;
 
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.struts.taglib.TagUtils;

@@ -24,8 +24,8 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.Locale;
 
-import javax.servlet.jsp.JspException;
-import javax.servlet.jsp.tagext.BodyTagSupport;
+import jakarta.servlet.jsp.JspException;
+import jakarta.servlet.jsp.tagext.BodyTagSupport;
 
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.logging.Log;
@@ -557,14 +557,14 @@ public abstract class BaseHandlerTag extends BodyTagSupport {
             try {
                 loopTagSupportClass =
                     RequestUtils.applicationClass(
-                        "javax.servlet.jsp.jstl.core.LoopTagSupport");
+                        "jakarta.servlet.jsp.jstl.core.LoopTagSupport");
 
                 loopTagSupportGetStatus =
                     loopTagSupportClass.getDeclaredMethod("getLoopStatus", null);
 
                 loopTagStatusClass =
                     RequestUtils.applicationClass(
-                        "javax.servlet.jsp.jstl.core.LoopTagStatus");
+                        "jakarta.servlet.jsp.jstl.core.LoopTagStatus");
 
                 loopTagStatusGetIndex =
                     loopTagStatusClass.getDeclaredMethod("getIndex", null);

@@ -22,7 +22,7 @@
 package org.apache.struts.taglib.logic;
 
 
-import javax.servlet.jsp.JspException;
+import jakarta.servlet.jsp.JspException;
 
 
 /**

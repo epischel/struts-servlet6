@@ -22,7 +22,7 @@
 package org.apache.struts.tiles;
 
 
-import javax.servlet.ServletException;
+import jakarta.servlet.ServletException;
 import junit.framework.Test;
 import junit.framework.TestSuite;
 

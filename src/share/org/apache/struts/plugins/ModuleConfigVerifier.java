@@ -22,7 +22,7 @@
 package org.apache.struts.plugins;
 
 
-import javax.servlet.ServletException;
+import jakarta.servlet.ServletException;
 import org.apache.struts.action.ActionServlet;
 import org.apache.struts.action.PlugIn;
 import org.apache.struts.config.ForwardConfig;

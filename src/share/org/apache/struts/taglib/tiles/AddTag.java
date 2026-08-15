@@ -21,7 +21,7 @@
 
 package org.apache.struts.taglib.tiles;
 
-import javax.servlet.jsp.JspException;
+import jakarta.servlet.jsp.JspException;
 
   /**
    * Add an element to the surrounding list tag.

@@ -20,8 +20,8 @@
 
 package org.apache.struts.util;
 
-import javax.servlet.jsp.JspException;
-import javax.servlet.jsp.PageContext;
+import jakarta.servlet.jsp.JspException;
+import jakarta.servlet.jsp.PageContext;
 
 import org.apache.struts.taglib.TagUtils;
 
